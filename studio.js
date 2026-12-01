@@ -1,6 +1,14 @@
 /* Interactions on the public product illustration. */
 (() => {
   'use strict';
+  // Mirror the typeset heading so line breaks and accent colours stay in register.
+  for (const face of document.querySelectorAll('.section-title > .heading-face')) {
+    const mirror = face.cloneNode(true);
+    mirror.className = 'heading-reflection';
+    mirror.setAttribute('aria-hidden', 'true');
+    mirror.inert = true;
+    face.after(mirror);
+  }
   const studio = document.querySelector('.product-studio');
   const tabs = [...studio.querySelectorAll('[data-studio-mode]')];
   const pins = [...studio.querySelectorAll('.part-pin')];

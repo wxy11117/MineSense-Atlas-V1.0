@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://wxy11117.github.io/MineSense-Atlas-V1.0/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="script" href="models.js?v=2">
-  <link rel="stylesheet" href="studio.css?v=2">
+  <link rel="stylesheet" href="studio.css?v=3">
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><i></i></div>
@@ -69,7 +69,7 @@
 
     <section class="platform section-light" id="platform">
       <div class="section-heading reveal"><p class="eyebrow">PLATFORM OVERVIEW</p></div>
-      <div class="intro-grid reveal"><h2>三种传感器，<br><span class="serif-accent">一个工作空间。</span></h2><div><p class="large-copy">从同一帧出发，对照三种观测。</p><p class="muted-copy">MineSense Atlas 将激光点云、毫米波观测与摄像头画面放在同一个工作空间中。观察空间、关联时间、复核结果，让多传感器实验有迹可循。</p></div></div>
+      <div class="intro-grid reveal"><h2 class="section-title"><span class="heading-face">三种传感器，<br><span class="serif-accent">一个工作空间。</span></span></h2><div><p class="large-copy">从同一帧出发，对照三种观测。</p><p class="muted-copy">MineSense Atlas 将激光点云、毫米波观测与摄像头画面放在同一个工作空间中。观察空间、关联时间、复核结果，让多传感器实验有迹可循。</p></div></div>
       <div class="principles reveal"><div><span>01</span><h3>以车辆为参考</h3><p>统一前、左、上的观察约定</p></div><div><span>02</span><h3>以时间为线索</h3><p>查看同一源帧的画面与观测</p></div><div><span>03</span><h3>以证据为基础</h3><p>区分实测、推理、复核与预设</p></div></div>
       <div class="sensor-grid reveal">
         <article class="sensor-card"><div class="channel-figure"><canvas data-channel="lidar" role="img" aria-label="激光扫描巷道轮廓的原理示意"></canvas></div><p class="eyebrow">LiDAR</p><h3>激光雷达点云</h3><p>旋转原生三维点云，调整累积窗口与观察方向，用定向测距分析局部回波。</p><a class="card-caption" href="#workspace" data-demo-target="radar">探索点云空间 <span aria-hidden="true">↗</span></a></article>
@@ -80,48 +80,39 @@
 
     <section class="scenarios section-dark" id="scenarios" aria-labelledby="scenarios-title">
       <div class="section-heading reveal"><p class="eyebrow">APPLICATIONS</p></div>
-      <div class="scenario-heading reveal"><h2 id="scenarios-title">矿运研究的<span>三类场景</span></h2><p>空间结构、人车关系、环境影响。<br>不同的研究问题，在同一套平台中找到对应的观察方式。</p></div>
-      <div class="scenario-tabs reveal" role="tablist" aria-label="研究应用场景">
-        <button type="button" id="scenario-geometry" data-scenario="geometry" role="tab" aria-selected="true" aria-controls="scenario-panel"><span>01</span><strong>巷道几何观察<small>TUNNEL GEOMETRY</small></strong><b aria-hidden="true">↗</b></button>
-        <button type="button" id="scenario-people" data-scenario="people" role="tab" aria-selected="false" aria-controls="scenario-panel" tabindex="-1"><span>02</span><strong>人车空间研究<small>HUMAN–VEHICLE SPACE</small></strong><b aria-hidden="true">↗</b></button>
-        <button type="button" id="scenario-environment" data-scenario="environment" role="tab" aria-selected="false" aria-controls="scenario-panel" tabindex="-1"><span>03</span><strong>环境条件对比<small>ENVIRONMENTAL RESEARCH</small></strong><b aria-hidden="true">↗</b></button>
+      <div class="scenario-heading reveal"><h2 id="scenarios-title" class="section-title"><span class="heading-face">矿运研究的<span>三类场景</span></span></h2><p>沿同一条巷道，分别观察空间轮廓、人员方位与粉尘条件。</p></div>
+      <div class="scenario-tabs reveal" hidden role="tablist" aria-label="研究应用场景">
+        <button type="button" id="scenario-geometry" data-scenario="geometry" role="tab" aria-selected="true" aria-controls="scenario-panel"><span>01</span><strong>巷道几何观察<small>TUNNEL GEOMETRY</small></strong></button>
+        <button type="button" id="scenario-people" data-scenario="people" role="tab" aria-selected="false" aria-controls="scenario-panel" tabindex="-1"><span>02</span><strong>人车空间研究<small>HUMAN–VEHICLE SPACE</small></strong></button>
+        <button type="button" id="scenario-environment" data-scenario="environment" role="tab" aria-selected="false" aria-controls="scenario-panel" tabindex="-1"><span>03</span><strong>环境条件对比<small>ENVIRONMENTAL RESEARCH</small></strong></button>
       </div>
-      <div class="scenario-panel reveal" id="scenario-panel" role="tabpanel" aria-labelledby="scenario-geometry">
-        <div class="scenario-diagram">
-          <div class="scenario-map-meta"><span>ATLAS / RESEARCH FIELD</span><span>概念矿道 · 非实测地图</span></div>
-          <svg viewBox="0 0 600 430" role="img" aria-label="概念巷道平面示意：几何观察区、车辆与人员预设区、环境研究节点。数字标签与上方三个研究场景对应。">
-            <defs><pattern id="field-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" class="map-grid"/></pattern></defs>
-            <rect width="600" height="430" fill="url(#field-grid)"/>
-            <g class="map-contour"><path d="M-30 170Q140 50 280 82T650 135M-30 146Q140 20 280 54T650 108M-30 121Q140 -10 280 26T650 80M-30 320Q140 335 290 382T650 350M-30 345Q140 360 290 407T650 375"/><path d="M30 68L70 88M540 345L560 365M480 75L485 100"/></g>
-            <path class="mine-outline" d="M44 212H216V102H294V212H557V287H306V342H232V287H44Z"/>
-            <path class="mine-inner" d="M54 223H228V114H282V224H546V275H294V330H244V275H54Z"/>
-            <path class="mine-route" d="M75 251H518M255 250V125"/>
-            <path class="map-trace" d="M75 251H518M255 250V125"/>
-            <path class="map-lidar-cone" d="M350 251L112 216V286Z"/>
-            <g fill="#65cbb3" opacity=".65"><circle cx="115" cy="222" r="2"/><circle cx="130" cy="222" r="1.8"/><circle cx="145" cy="222" r="2"/><circle cx="160" cy="222" r="1.5"/><circle cx="175" cy="222" r="2"/><circle cx="190" cy="222" r="1.7"/><circle cx="115" cy="278" r="2"/><circle cx="130" cy="278" r="1.5"/><circle cx="145" cy="278" r="2"/><circle cx="160" cy="278" r="1.8"/><circle cx="175" cy="278" r="2"/><circle cx="190" cy="278" r="1.5"/></g>
-            <g transform="translate(365 249)"><rect x="-35" y="-17" width="65" height="34" rx="4" fill="#215564" stroke="#8cbbbd"/><path d="M-39 -20V20L-56 24V-24Z" fill="#47796e" stroke="#b3d4ba"/><rect x="-19" y="-12" width="19" height="24" fill="#5c97a2"/><path d="M4 -16V16M16 -13V13M23 -13V13" stroke="#10333f" stroke-width="3"/><path d="M-27 -20H-12M-27 20H-12M13 -20H27M13 20H27" stroke="#071016" stroke-width="7"/><circle cx="1" cy="0" r="4" fill="#a4eed9"/></g>
-            <g transform="translate(445 252)" fill="#d8bf85"><circle cy="-6" r="4"/><path d="M-4 0H4L7 13H3L2 23H-2L-3 13H-7Z"/></g>
-            <g class="map-zone is-active" data-map-zone="01" transform="translate(147 251)"><circle class="map-zone-ring" r="49"/><circle class="map-zone-core" cy="-64" r="16"/><text y="-60">01</text></g>
-            <g class="map-zone" data-map-zone="02" transform="translate(390 251)"><ellipse class="map-zone-ring" rx="92" ry="46"/><circle class="map-zone-core" cy="-64" r="16"/><text y="-60">02</text></g>
-            <g class="map-zone" data-map-zone="03" transform="translate(255 151)"><circle class="map-zone-ring" r="41"/><circle class="map-zone-core" r="16"/><text y="4">03</text><circle cx="22" cy="-21" r="2" fill="#77d8c5"/><circle cx="-22" cy="16" r="3" fill="#77d8c5"/></g>
-            <text x="59" y="315" class="map-caption">几何观测区</text><text x="331" y="315" class="map-caption">车体参考 / 人员预设</text><text x="310" y="137" class="map-caption">环境研究节点</text>
-            <g transform="translate(548 100)" stroke="#7fa7b4" fill="none"><path d="M0 18V-14M-5 -5L0 -14L5 -5"/><text x="0" y="-23" text-anchor="middle" class="map-label">+X</text></g>
-            <path d="M482 345H551M482 341V349M551 341V349" stroke="#57818f"/><text x="482" y="367" class="map-caption">示意 / 不用于测量</text>
-          </svg>
-          <div class="scenario-map-key"><span id="scenario-map-label">方向选区 / 几何观察</span><span>切换上方场景，查看研究路径</span></div>
-        </div>
+      <div class="scenario-panel reveal" id="scenario-panel" data-field="geometry" role="tabpanel" aria-labelledby="scenario-geometry">
+        <figure class="field-plate">
+          <figcaption class="field-heading"><h3>地下巷道剖切图</h3><span>概念场景</span></figcaption>
+          <div class="field-art">
+            <img data-field-art="geometry" src="assets/tunnel-geometry.webp" width="1720" height="800" loading="lazy" decoding="async" alt="铲运车的铲斗朝左，车顶雷达的前向观测扇区穿过三道用彩色回波描出的巷道断面。">
+            <img data-field-art="people" src="assets/tunnel-people.webp" width="1720" height="800" loading="lazy" decoding="async" alt="铲运车朝左，工人预设在车尾外侧。蓝色标记与地面投影线指示人员相对车体的位置。" hidden>
+            <img data-field-art="environment" src="assets/tunnel-environment.webp" width="1720" height="800" loading="lazy" decoding="async" alt="侧巷中有一处规划的颗粒采样点，彩色粒子和流线标出拟观察的空气区域。" hidden>
+            <div class="field-pins" role="group" aria-label="选择图中观测位置" hidden>
+              <button type="button" data-field-pin="geometry" aria-label="选择巷道几何观察" aria-pressed="true" aria-controls="scenario-panel"><b>01</b><span>巷道断面</span></button>
+              <button type="button" data-field-pin="people" aria-label="选择人车空间研究" aria-pressed="false" aria-controls="scenario-panel"><b>02</b><span>人员预设</span></button>
+              <button type="button" data-field-pin="environment" aria-label="选择环境条件对比" aria-pressed="false" aria-controls="scenario-panel"><b>03</b><span>采样位置</span></button>
+            </div>
+          </div>
+          <div class="field-legend" id="field-legend" aria-label="图例"><span><i data-symbol="band" aria-hidden="true"></i>雷达扇区</span><span><i data-symbol="points" aria-hidden="true"></i>断面回波</span><span><i data-symbol="axis" aria-hidden="true"></i>车头 +X</span></div>
+        </figure>
         <div class="scenario-copy" aria-live="polite" aria-atomic="true">
-          <p class="eyebrow" id="scenario-kicker">01 / TUNNEL GEOMETRY</p><h3 id="scenario-title">先看清巷道，再讨论感知。</h3><p id="scenario-description">在激光点云中观察巷道的轮廓与局部回波。以方向选区提出具体问题：这个方向有什么，距离如何分布，哪些回波值得回看。</p>
-          <dl><div><dt>观察输入</dt><dd id="scenario-input">激光 XYZ 点云 · 毫米波独立回波</dd></div><div><dt>研究线索</dt><dd id="scenario-output">空间视图 · 定向距离统计 · 源帧线索</dd></div></dl>
+          <p class="eyebrow" id="scenario-kicker">01 / TUNNEL GEOMETRY</p><h3 id="scenario-title">沿扫描方向，<br>读出巷道轮廓。</h3><p id="scenario-description">从车顶雷达向前选取一个角度范围，观察哪些回波落在巷壁上，再回到对应的点云帧查看距离分布。</p>
+          <dl><div><dt>观察输入</dt><dd id="scenario-input">激光 XYZ 点云、独立的毫米波回波</dd></div><div><dt>研究线索</dt><dd id="scenario-output">方向选区、距离统计、对应源帧</dd></div></dl>
           <div class="scenario-actions"><span class="scenario-status" id="scenario-status">已有点云与测距界面</span><a id="scenario-link" href="#workspace"><span>体验定向测距</span><b aria-hidden="true">↗</b></a></div>
         </div>
       </div>
-      <p class="scenario-footnote">应用场景用于说明研究方向。图中矿道、车辆和人员均为概念示意，真实观测与复核在本机实验工作台中完成。</p>
+      <p class="scenario-footnote">巷道、回波与人员位置均为示意。实测点云、检测画面与复核记录可在本机工作台查看。</p>
     </section>
 
     <section class="architecture section-dark" id="architecture" aria-labelledby="architecture-title">
       <div class="section-heading reveal"><p class="eyebrow">CONNECTED ARCHITECTURE</p></div>
-      <div class="workspace-heading reveal"><h2 id="architecture-title">平台<span>技术架构</span></h2><p>点击架构节点，了解数据如何进入平台、<br>如何被查看，以及哪些环节还需要验证。</p></div>
+      <div class="workspace-heading reveal"><h2 id="architecture-title" class="section-title"><span class="heading-face">平台<span>技术架构</span></span></h2><p>点击架构节点，了解数据如何进入平台、<br>如何被查看，以及哪些环节还需要验证。</p></div>
       <div class="architecture-console reveal">
         <div class="architecture-map">
           <div class="graph-caption"><span>ATLAS / SYSTEM MAP</span><span>交互架构图 <i>↙</i></span></div>
@@ -140,7 +131,7 @@
 
     <section class="workspace section-dark" id="workspace">
       <div class="section-heading reveal"><p class="eyebrow">INSIDE ATLAS</p></div>
-      <div class="workspace-heading reveal"><h2>交互<span>工作空间</span></h2><p>旋转视角，调整参数，观察图形如何响应。<br>通过四个交互模块，了解平台的工作方式。</p></div>
+      <div class="workspace-heading reveal"><h2 class="section-title"><span class="heading-face">交互<span>工作空间</span></span></h2><p>旋转视角，调整参数，观察图形如何响应。<br>通过四个交互模块，了解平台的工作方式。</p></div>
       <div class="workspace-tabs reveal" role="tablist" aria-label="交互功能演示">
         <button id="view-vehicle" role="tab" aria-selected="true" aria-controls="workspace-panel" data-view="vehicle"><i aria-hidden="true">⌖</i><span>车辆空间<small>以车体为原点，预设人员方位</small></span><b aria-hidden="true">↗</b></button>
         <button id="view-radar" role="tab" aria-selected="false" aria-controls="workspace-panel" tabindex="-1" data-view="radar"><i aria-hidden="true">◉</i><span>点云空间<small>探索结构，切换点云着色</small></span><b aria-hidden="true">↗</b></button>
@@ -165,7 +156,7 @@
 
     <section class="twin-section section-dark" id="digital-twin" aria-labelledby="twin-title">
       <div class="section-heading reveal"><p class="eyebrow">UNDERGROUND DIGITAL TWIN</p></div>
-      <div class="twin-heading reveal"><h2 id="twin-title">地下作业<span>数字孪生</span></h2><p>从装载点到卸载点，跟随一辆 LHD。<br>在可交互的矿道场景中，探索车辆、人员、感知与作业流程的空间关系。</p></div>
+      <div class="twin-heading reveal"><h2 id="twin-title" class="section-title"><span class="heading-face">地下作业<span>数字孪生</span></span></h2><p>从装载点到卸载点，跟随一辆 LHD。<br>在可交互的矿道场景中，探索车辆、人员、感知与作业流程的空间关系。</p></div>
       <div class="twin-shell reveal" id="twin-viewer">
         <div class="twin-topbar"><span>ATLAS / LHD UNDERGROUND OPERATIONS</span><div class="twin-badges"><span>数字孪生 · 演示模式</span><span>预设场景驱动</span></div></div>
         <div class="twin-grid">
@@ -192,7 +183,7 @@
 
     <section class="ecosystem section-dark" id="ecosystem" aria-labelledby="ecosystem-title">
       <div class="section-heading reveal"><p class="eyebrow">LHD & DIGITAL TWIN ECOSYSTEM</p></div>
-      <div class="eco-heading reveal"><h2 id="ecosystem-title">从实车到孪生的<span>技术生态</span></h2><p>以真实车辆为起点，以实验依据连接物理与数字世界。点击六个技术环节，了解各自的作用、已有基础和接入路径。</p></div>
+      <div class="eco-heading reveal"><h2 id="ecosystem-title" class="section-title"><span class="heading-face">从实车到孪生的<span>技术生态</span></span></h2><p>以真实车辆为起点，以实验依据连接物理与数字世界。点击六个技术环节，了解各自的作用、已有基础和接入路径。</p></div>
       <div class="eco-console reveal">
         <div class="eco-console-top"><div class="eco-console-label"><span class="eco-console-mark" aria-hidden="true">✳</span><div><strong>从物理作业，到数字映射</strong><span>ATLAS / TECHNOLOGY ECOSYSTEM</span></div></div><div class="eco-key" aria-label="技术状态图例"><span><i aria-hidden="true"></i>已有能力</span><span><i aria-hidden="true"></i>演示预设</span><span><i aria-hidden="true"></i>待接入 / 验证</span></div></div>
         <div class="eco-nodes" role="tablist" aria-label="铲运车与数字孪生技术环节">
@@ -251,7 +242,7 @@
     <section class="capabilities section-light" id="capabilities">
       <div class="section-heading reveal"><p class="eyebrow">CORE CAPABILITIES</p></div>
       <div class="capability-layout">
-        <div class="capability-intro reveal"><h2>看见空间，<br>也看懂<span class="serif-accent">过程。</span></h2><p>从一帧观测到一次复核，了解每个模块接收什么、可以做什么，以及留下什么。</p><div class="module-progress"><span id="module-number">01</span><i></i><span>06</span></div><div class="capability-route"><span>FIND YOUR STARTING POINT</span><p>让功能围绕实验问题展开。</p><a href="#workspace" data-demo-target="radar">想看清空间结构 <span>↗</span></a><a href="#workspace" data-demo-target="vision">想了解人员候选 <span>↗</span></a><a href="#evidence-journey">想追溯一条判断 <span>↗</span></a></div></div>
+        <div class="capability-intro reveal"><h2 class="section-title"><span class="heading-face">看见空间，<br>也看懂<span class="serif-accent">过程。</span></span></h2><p>从一帧观测到一次复核，了解每个模块接收什么、可以做什么，以及留下什么。</p><div class="module-progress"><span id="module-number">01</span><i></i><span>06</span></div><div class="capability-route"><span>FIND YOUR STARTING POINT</span><p>让功能围绕实验问题展开。</p><a href="#workspace" data-demo-target="radar">想看清空间结构 <span>↗</span></a><a href="#workspace" data-demo-target="vision">想了解人员候选 <span>↗</span></a><a href="#evidence-journey">想追溯一条判断 <span>↗</span></a></div></div>
         <div class="module-stack reveal" aria-label="平台六类能力"><article class="module is-open"><h3><button class="module-toggle" id="module-button-0" aria-expanded="true" aria-controls="module-panel-0"><span class="module-no">01</span><span>雷达感知<small>LIDAR + MMWAVE</small></span><b>−</b></button></h3><div class="module-panel" id="module-panel-0" role="region" aria-labelledby="module-button-0"><span class="module-status">已有观测与测距界面</span><p>从点的分布读出空间结构。在同一个工作空间中对照激光与毫米波回波，用方向选区聚焦局部区域，保留各自的坐标与来源。</p><div class="module-flow"><div><span>INPUT</span><h4>选择观测</h4><p>原始 XYZ 点云、毫米波回波与关联记录。</p></div><div><span>EXPLORE</span><h4>调整视角</h4><p>旋转、着色、累积窗口与方向范围。</p></div><div><span>INSPECT</span><h4>查看局部</h4><p>观察选区内距离、点数与回波分布。</p></div></div><div class="module-output"><i aria-hidden="true">↗</i><div><strong>得到什么</strong><p>原生点云视图、方向内距离统计，以及可以回到源帧的观测线索。</p></div></div><div class="module-boundary">点云显示不等于移动 SLAM；两种雷达的空间对应仍取决于外参验证。</div><a class="module-link" href="#workspace" data-demo-target="direction">体验定向测距<span aria-hidden="true">↗</span></a></div></article><article class="module"><h3><button class="module-toggle" id="module-button-1" aria-expanded="false" aria-controls="module-panel-1"><span class="module-no">02</span><span>视觉感知<small>CAMERA + YOLOv8m</small></span><b>+</b></button></h3><div class="module-panel" id="module-panel-1" role="region" aria-labelledby="module-button-1" hidden><span class="module-status">已有视频与候选检测</span><p>直接读取电脑内置或 USB 摄像头，也可分析实验录像。官方预训练 YOLOv8m 提供人员候选，将原画面与模型输出放在一起观察。</p><div class="module-flow"><div><span>INPUT</span><h4>选择画面</h4><p>本机视频流或已经采集的实验录像。</p></div><div><span>DETECT</span><h4>查看候选</h4><p>调整阈值，观察检测框与置信度。</p></div><div><span>REVIEW</span><h4>回看依据</h4><p>切换原画面，检查遮挡、漏检与误检。</p></div></div><div class="module-output"><i aria-hidden="true">↗</i><div><strong>得到什么</strong><p>人员候选框、模型输出与推理状态；为后续人工复核保留图像依据。</p></div></div><div class="module-boundary">候选框不直接等于三维位置、跨帧身份或动作类别；云台目前为方向预设。</div><a class="module-link" href="#workspace" data-demo-target="vision">体验候选筛选<span aria-hidden="true">↗</span></a></div></article><article class="module"><h3><button class="module-toggle" id="module-button-2" aria-expanded="false" aria-controls="module-panel-2"><span class="module-no">03</span><span>车辆空间<small>VEHICLE-CENTERED VIEW</small></span><b>+</b></button></h3><div class="module-panel" id="module-panel-2" role="region" aria-labelledby="module-button-2" hidden><span class="module-status pending">树莓派已接入 · 车体映射待验证</span><p>以铲运车为观察中心，统一 +X 前、+Y 左、+Z 上。通过三维车体与人员位置预设，直观讨论安装方位、观察方向和接入后的显示方式。</p><div class="module-flow"><div><span>ORIGIN</span><h4>确定原点</h4><p>明确车体坐标约定与传感器安装位置。</p></div><div><span>PRESET</span><h4>调整布局</h4><p>改变人员位置，旋转或切换俯视。</p></div><div><span>CONNECT</span><h4>完善映射</h4><p>核对车体反馈字段、外参与移动建图条件。</p></div></div><div class="module-output"><i aria-hidden="true">↗</i><div><strong>得到什么</strong><p>直观的车体参考、人员相对方位预设和车辆监测界面设计基础。</p></div></div><div class="module-boundary">模型为展示简模，尺寸不作为 CAD 测量；手动人员预设不是实测定位。</div><a class="module-link" href="#workspace" data-demo-target="vehicle">探索车辆空间<span aria-hidden="true">↗</span></a></div></article><article class="module"><h3><button class="module-toggle" id="module-button-3" aria-expanded="false" aria-controls="module-panel-3"><span class="module-no">04</span><span>回放与复核<small>REPLAY + HUMAN REVIEW</small></span><b>+</b></button></h3><div class="module-panel" id="module-panel-3" role="region" aria-labelledby="module-button-3" hidden><span class="module-status">已有回放与记录工具</span><p>把录像、点云与模型候选放回同一条时间线索。先看原始观测，再留下独立的人工判断，让结论能够回查。</p><div class="module-flow"><div><span>LOCATE</span><h4>定位片段</h4><p>使用逐帧、倍速和时间轴找到目标时刻。</p></div><div><span>COMPARE</span><h4>对照观测</h4><p>查看源帧关联的画面、点云与候选。</p></div><div><span>RETAIN</span><h4>保留判断</h4><p>记录人工关联、备注与复核状态。</p></div></div><div class="module-output"><i aria-hidden="true">↗</i><div><strong>得到什么</strong><p>带来源的人工复核记录，以及用于回查和实验对比的导出信息。</p></div></div><div class="module-boundary">按主机时间关联不等于硬件曝光同步；未复核候选不能作为真值。</div><a class="module-link" href="#evidence-journey">查看复核过程<span aria-hidden="true">↗</span></a></div></article><article class="module"><h3><button class="module-toggle" id="module-button-4" aria-expanded="false" aria-controls="module-panel-4"><span class="module-no">05</span><span>设备与标定<small>DEVICE + CALIBRATION</small></span><b>+</b></button></h3><div class="module-panel" id="module-panel-4" role="region" aria-labelledby="module-button-4" hidden><span class="module-status">已有状态与依据查看</span><p>在开始采集前，先确认设备连接、观测来源和标定依据。把“是否有数据”和“是否能对齐”分开检查，减少对空间关系的误判。</p><div class="module-flow"><div><span>STATUS</span><h4>检查设备</h4><p>查看雷达、摄像头及相关服务状态。</p></div><div><span>EVIDENCE</span><h4>核对标定</h4><p>查阅相机内参与传感器外参依据。</p></div><div><span>VERIFY</span><h4>确认适用</h4><p>核对安装关系、时间依据与验证状态。</p></div></div><div class="module-output"><i aria-hidden="true">↗</i><div><strong>得到什么</strong><p>设备状态、标定依据与待验证事项，为多传感器实验提供明确起点。</p></div></div><div class="module-boundary">显示标定文件不代表标定已经验证；安装改变后需要重新核对坐标关系。</div><a class="module-link" href="#architecture">了解系统数据路径<span aria-hidden="true">↗</span></a></div></article><article class="module"><h3><button class="module-toggle" id="module-button-5" aria-expanded="false" aria-controls="module-panel-5"><span class="module-no">06</span><span>环境与条件实验<small>ENVIRONMENT + MIE</small></span><b>+</b></button></h3><div class="module-panel" id="module-panel-5" role="region" aria-labelledby="module-button-5" hidden><span class="module-status pending">仿真研究 · 粉尘测量待接入</span><p>保留清洁原始点云，把环境条件与派生算法结果分开组织。结合既有 Mie 研究，逐步建立可对比、可复查的处理方案。</p><div class="module-flow"><div><span>BASELINE</span><h4>保留基线</h4><p>原始观测作为对照，不被派生结果覆盖。</p></div><div><span>CONDITION</span><h4>明确条件</h4><p>记录粒子假设、光学条件与算法参数。</p></div><div><span>EVALUATE</span><h4>比较方案</h4><p>对照不同条件下的观测与处理结果。</p></div></div><div class="module-output"><i aria-hidden="true">↗</i><div><strong>得到什么</strong><p>从环境测量到光学条件，再到感知方案评估的实验路径。</p></div></div><div class="module-boundary">OPC-N3 尚待接入与标定；当前没有粉尘实测输入，PM2.5 不直接等同于光学厚度。</div><a class="module-link" href="#research">查看环境研究路径<span aria-hidden="true">↗</span></a></div></article></div>
       </div>
       <div class="evidence-journey" id="evidence-journey">
@@ -272,7 +263,7 @@
 
     <section class="research section-dark" id="research">
       <div class="section-heading reveal"><p class="eyebrow">THE RESEARCH JOURNEY</p></div>
-      <div class="research-heading reveal"><h2>实验路径与<span>研究进展</span></h2><p>把数据、模型与人工判断放在各自的位置。<br>让实验过程可查看，让每个结果可追溯。</p></div>
+      <div class="research-heading reveal"><h2 class="section-title"><span class="heading-face">实验路径与<span>研究进展</span></span></h2><p>把数据、模型与人工判断放在各自的位置。<br>让实验过程可查看，让每个结果可追溯。</p></div>
       <ol class="journey reveal"><li><div><span>01</span><i>↗</i></div><h3>采集与接入</h3><p>读取项目采集记录，连接雷达服务与本机摄像头。</p><small>OBSERVE</small></li><li><div><span>02</span><i>↗</i></div><h3>时间与空间</h3><p>按源帧关联查看，保留原生坐标，检查标定依据。</p><small>ALIGN</small></li><li><div><span>03</span><i>↗</i></div><h3>检测与对比</h3><p>查看 YOLO 候选与既有算法输出，比较不同实验条件。</p><small>UNDERSTAND</small></li><li><div><span>04</span><i>↗</i></div><h3>复核与留存</h3><p>独立记录人工判断，导出带有来源信息的复核结果。</p><small>VERIFY</small></li></ol>
       <div class="environment-panel reveal"><div class="environment-copy"><p class="eyebrow">ENVIRONMENT → MIE → EVALUATION</p><h3>把环境影响，<br>带入感知研究。</h3><p>以粒子测量和 Mie 条件实验为线索，研究环境变化对观测质量的影响，再比较相应的处理方案。</p><span class="status-label pending"><i></i> 粉尘传感器待接入与标定</span></div><div class="environment-flow"><div><span>01</span><h4>环境测量</h4><p>拟接入 OPC-N3<br>粒径分布与颗粒观测</p><b>待采集</b></div><i>→</i><div><span>02</span><h4>光学条件</h4><p>结合粒子假设与 Mie<br>建立光学条件范围</p><b>需标定</b></div><i>→</i><div><span>03</span><h4>方案评估</h4><p>保留清洁原始点云<br>比较派生算法结果</p><b>实验对比</b></div></div><p class="environment-note">当前 Mie 条件来自仿真研究，尚无粉尘实测输入；PM2.5 不直接等同于光学厚度。展示站不执行融合策略切换。</p></div>
       <div class="roadmap reveal"><div><p class="eyebrow">WHERE WE ARE</p><h3>清楚当前，<br>才能走向下一步。</h3></div><div class="roadmap-column"><span class="status-label"><i class="signal-dot"></i> 已有能力</span><p>点云查看与测距 / 摄像头与 YOLO<br>源帧关联回放 / 人工复核 / 三维车体预设<br>树莓派接入</p></div><div class="roadmap-column"><span class="status-label pending"><i></i> 后续接入与验证</span><p>车体反馈映射 / 车体外参验证<br>移动 SLAM / 多人跨帧跟踪 / 动作识别</p></div></div>
@@ -282,7 +273,7 @@
     <section class="resources section-dark" id="resources" aria-labelledby="resources-title">
       <div class="section-heading reveal"><p class="eyebrow">RESOURCES & ANSWERS</p></div>
       <div class="resource-grid">
-        <div class="resource-intro reveal"><h2 id="resources-title">资料与常见问题</h2><p>查看平台能力、理解演示边界，<br>再选择适合自己的实验入口。</p><div class="resource-downloads"><a href="platform-brief.md" download="MineSense-Atlas-平台简介.md"><i aria-hidden="true">MD</i><span><strong>平台能力简介</strong><small>功能模块、操作方式与研究方向</small></span><b aria-hidden="true">↓</b></a><a href="visitor-guide.md" download="MineSense-Atlas-展示体验指南.md"><i aria-hidden="true">MD</i><span><strong>展示体验指南</strong><small>场景导览、交互操作与本机入口</small></span><b aria-hidden="true">↓</b></a></div></div>
+        <div class="resource-intro reveal"><h2 id="resources-title" class="section-title"><span class="heading-face">资料与常见问题</span></h2><p>查看平台能力、理解演示边界，<br>再选择适合自己的实验入口。</p><div class="resource-downloads"><a href="platform-brief.md" download="MineSense-Atlas-平台简介.md"><i aria-hidden="true">MD</i><span><strong>平台能力简介</strong><small>功能模块、操作方式与研究方向</small></span><b aria-hidden="true">↓</b></a><a href="visitor-guide.md" download="MineSense-Atlas-展示体验指南.md"><i aria-hidden="true">MD</i><span><strong>展示体验指南</strong><small>场景导览、交互操作与本机入口</small></span><b aria-hidden="true">↓</b></a></div></div>
         <div class="faq-list reveal" aria-label="平台常见问题">
           <details open><summary>这里的场景是真实设备的实时画面吗？</summary><p>展示站使用程序绘制的点云、三维简模和预设作业轨迹。地下矿道演示自动循环，不连接雷达、摄像头或车辆。真实采集、推理与数据复核需要进入本机实验工作台。</p></details>
           <details><summary>当前已经可以进行哪些实验观察？</summary><p>现有软件具备激光与毫米波点云查看、定向测距、摄像头预览与官方预训练 YOLOv8m 推理、源帧关联回放、人工复核和设备标定状态查看。展示页上的四个交互模块帮助理解这些界面的使用方式。</p></details>
@@ -294,7 +285,7 @@
 
     <section class="software-download section-dark" id="download" aria-labelledby="download-title">
       <div class="section-heading reveal"><p class="eyebrow">THE DESKTOP WORKSPACE</p></div>
-      <div class="download-heading reveal"><h2 id="download-title">下载 <span>MineSense Atlas</span></h2><p>获取 Windows 安装包，在实验电脑上进行空间观察、视觉感知与回放复核。</p></div>
+      <div class="download-heading reveal"><h2 id="download-title" class="section-title"><span class="heading-face">下载 <span>MineSense Atlas</span></span></h2><p>获取 Windows 安装包，在实验电脑上进行空间观察、视觉感知与回放复核。</p></div>
       <div class="download-layout">
         <article class="download-package reveal" aria-labelledby="download-package-title">
           <div class="download-package-head"><div class="desktop-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><rect x="3" y="4" width="30" height="21" rx="3"/><path d="M12 32h12M18 25v7M11 18l7-10 7 10H11Zm4 0 3-4 3 4"/></svg></div><div><h3 id="download-package-title">MineSense Atlas</h3><p>LOCAL EXPERIMENT WORKSPACE</p></div></div>
@@ -313,7 +304,7 @@
 
     <section class="experience section-light" id="experience">
       <div class="experience-top reveal"><p class="eyebrow">EXPLORE MINESENSE ATLAS</p><span class="compass" aria-hidden="true">↗</span></div>
-      <h2 class="reveal">进入本机<span class="serif-accent">实验工作台</span></h2>
+      <h2 class="section-title reveal"><span class="heading-face">进入本机<span class="serif-accent">实验工作台</span></span></h2>
       <div class="experience-bottom reveal"><p>已安装软件的用户可从这里打开工作台，连接设备并载入自己的实验数据。</p><div><button type="button" class="button button-dark" id="open-local">打开本机工作台 <span>↗</span></button><a class="text-button dark-link" href="#twin-viewer">探索地下作业 <span>↗</span></a></div></div>
     </section>
   </main>
@@ -326,11 +317,11 @@
   <script src="app.js?v=11"></script>
   <script src="capabilities.js"></script>
   <script src="motion.js"></script>
-  <script src="studio.js?v=1"></script>
+  <script src="studio.js?v=2"></script>
   <script src="atmosphere.js?v=2"></script>
   <script src="twin-state.js"></script>
   <script src="twin.js?v=2"></script>
-  <script src="flagship.js?v=7"></script>
+  <script src="flagship.js?v=8"></script>
   <script src="ecosystem.js?v=10"></script>
   <script src="downloads.js?v=1"></script>
 </body>
