@@ -66,10 +66,18 @@
     draw();
   }
   function select(key){
-    if(!Object.hasOwn(state,key))return;view=key;
+    const review=key==='review';
+    if(!review&&!Object.hasOwn(state,key))return;view=key;
+    $('#interactive-workbench').dataset.view=key;
+    $('.demo-layout').hidden=review;
+    $('#demo-readouts').hidden=review;
+    $('#replay-study').hidden=!review;
+    if(review){
+      $('#demo-kicker').textContent='REPLAY / FRAME REVIEW';$('#demo-title').textContent='同帧对照与复核标记';$('.demo-icon').textContent='▷';
+      return;
+    }
     const [kicker,title,label,status,icon]=sceneMeta[key];
     $('#demo-kicker').textContent=kicker;$('#demo-title').textContent=title;$('#demo-scene-label').textContent=label;$('#demo-scene-state').textContent=status;$('.demo-icon').textContent=icon;
-    $('#interactive-workbench').dataset.view=key;
     canvas.setAttribute('aria-label',`${title}，交互示意而非实测。${key==='vision'?'使用右侧阈值和时间轴控制。':'拖动或方向键旋转，点击后滚轮缩放，Home 复位。'}`);
     $('.demo-view-tools').hidden=key==='vision';controls();refresh();resize();
   }
@@ -125,7 +133,7 @@
     ctx.fillStyle='#405c70';ctx.font='11px "Microsoft YaHei",sans-serif';ctx.fillText(`示意时间 ${s.time.toFixed(0).padStart(2,'0')} s / 60 s`,16,height-18);
   }
   function draw(){
-    if(!ctx)return;
+    if(!ctx||view==='review')return;
     ctx.clearRect(0,0,width,height);
     if(view==='direction')direction();else if(view==='radar')radar();else if(view==='vision')vision();else{grid();axes(6);line([[0,0,.03],[state.vehicle.x,state.vehicle.y,.03]],'#a967424d',1);vehicleScene();}
     canvas.dataset.view=view;canvas.dataset.camera=[yaw.toFixed(2),pitch.toFixed(2),zoom.toFixed(2)].join(',');

@@ -78,7 +78,8 @@
     if(layers.people)instances.push({kind:'worker',position:[.6,7.1,0],heading:-Math.PI/2});
     AtlasModels.render(ctx,project,instances);
     if(s.load>.05){
-      for(let i=0;i<5;i++){const p=local(2.65+(i%2)*.22,-.65+i*.28,.6+s.lift);const q=project(p);ctx.fillStyle=i%2?'#a6a382':'#768a7d';ctx.beginPath();ctx.arc(q.x,q.y,Math.max(1.5,q.scale*.12*s.load),0,Math.PI*2);ctx.fill();}
+      const pose=AtlasModels.loaderPose(s.lift,s.tilt);
+      for(let i=0;i<5;i++){const p=local(...pose.bucket([2.65+(i%2)*.22,-.65+i*.28,.46]));const q=project(p);ctx.fillStyle=i%2?'#a6a382':'#768a7d';ctx.beginPath();ctx.arc(q.x,q.y,Math.max(1.5,q.scale*.12*s.load),0,Math.PI*2);ctx.fill();}
     }
     if(s.phase===2&&s.load>.02&&s.load<.98){for(let i=0;i<10;i++){const f=(time*1.2+i*.13)%1,p=project([18.1+i%3*.22,(i%4-.5)*.22,1.6-f*1.4]);ctx.fillStyle='#b2ae85aa';ctx.fillRect(p.x,p.y,2.4,2.4);}}
     if(s.phase===0){for(const d of dust){const q=project([-17.5+d.x*2,(d.y-.5)*2,.3+((time*.35+d.z)%1)*1.5]);ctx.fillStyle='#b28c672b';ctx.beginPath();ctx.arc(q.x,q.y,1.5+d.z*3,0,Math.PI*2);ctx.fill();}}

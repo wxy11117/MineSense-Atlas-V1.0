@@ -57,6 +57,19 @@
     mie: ['RESEARCH / 02','Mie 条件实验','仿真研究 · 实测待接入','现有研究保留清洁原始点云，以派生的 Mie 条件与算法结果开展比较。拟引入粒子传感器提供实测环境依据。','环境条件假设、派生结果与算法对比路径。','尚无粉尘实测输入；粒径、流量和光学关系需标定，不能将 PM2.5 直接换算为光学厚度。'],
     vehicle: ['ROADMAP / 03','车辆与移动建图','树莓派已接入 · 映射待验证','树莓派已接入，三维铲运车、车体坐标与人员布局已提供预设界面；继续完善车体反馈映射与移动建图。','当前提供三维观察与布局设计入口。','底盘反馈、车体外参、运动补偿 SLAM 与安全控制闭环尚需接入和验证。']
   };
+  const architectureLinks={
+    lidar:['体验点云空间','#workspace','radar'], radar:['查看双雷达观测说明','#module-button-0'],
+    camera:['体验视觉感知','#workspace','vision'], atlas:['探索车体坐标','#workspace','vehicle'],
+    review:['体验同步回放','#workspace','review'], mie:['查看环境研究路径','#environment-study'],
+    vehicle:['查看移动建图规划','#plan-mapping']
+  };
+  const architectureLink=$('#architecture-link');
+  let architectureDemo='radar';
+  architectureLink.addEventListener('click',()=>{
+    if(architectureDemo)selectView(architectureDemo);
+    else if(architectureLink.hash==='#plan-mapping')$('#plan-mapping').open=true;
+    else if(architectureLink.hash==='#module-button-0'&&$('#module-button-0').getAttribute('aria-expanded')==='false')$('#module-button-0').click();
+  });
   $$('.graph-node').forEach(button => button.addEventListener('click', () => {
     const key=button.dataset.node, data=architecture[key];
     $$('.graph-node').forEach(node => { const active=node===button; node.classList.toggle('selected',active); node.setAttribute('aria-pressed',String(active)); });
@@ -64,13 +77,16 @@
     const pending=key==='vehicle'||key==='mie', status=$('#architecture-status');
     status.classList.toggle('pending',pending);
     status.replaceChildren(Object.assign(document.createElement('i'),{className:pending?'':'signal-dot'}),document.createTextNode(data[2]));
+    const [label,href,demo]=architectureLinks[key];
+    architectureLink.querySelector('span').textContent=label;architectureLink.href=href;architectureDemo=demo;
   }));
 
   const views = {
     vehicle: {title:'以车体为原点，探索周围方位',icon:'⌖',description:'调整人员预设的前后与左右位置，观察目标在车体坐标中的变化。可切换俯视、透视，或直接拖动场景。',facts:['+X 前 / +Y 左 / +Z 上','人员预设位置可调整','鼠标拖动与方向键旋转'],note:'车辆与人员均由程序绘制。位置数值属于手动预设，不能作为人员实测定位。',source:'三维交互示意 · 人员位置预设 · 无设备连接',label:'VEHICLE WORKSPACE'},
     radar: {title:'从点的分布，理解空间结构',icon:'◉',description:'在网页中旋转巷道点云，调整显示密度，并在高度与距离着色之间切换，体验点云空间的观察方式。',facts:['巷道点云可旋转与缩放','显示密度即时调整','高度 / 距离着色切换'],note:'本演示使用程序生成的巷道点云。真实采集点云与录像关联请进入本机实验工作台。',source:'程序生成点云 · 用于展示操作方式 · 非采集数据',label:'POINT CLOUD EXPLORER'},
     vision: {title:'调整阈值，观察候选框变化',icon:'▣',description:'拖动示意时间轴查看目标移动，调整置信度阈值，观察候选框的显示与隐藏；也可以关闭框选图层。',facts:['时间轴控制示意目标位置','阈值筛选示例候选框','框选图层可开关'],note:'场景、框和分数都是交互示意。本页不访问摄像头或运行 YOLO；真实推理位于本机软件中。',source:'视觉检测交互示意 · 未运行 YOLO · 无摄像头访问',label:'VISION INTERACTION'},
-    direction: {title:'调整一个方向，观察空间选区',icon:'↗',description:'输入水平与俯仰角、角度半宽及距离范围，橙色选区立即响应。可以切换 +X / +Y 方向，再应用方向预设。',facts:['方向、角度与距离范围联动','拖动旋转 / 俯视 / 复位','放大后仍可继续调整参数'],note:'半球为方向参考，非传感器视场标定。这里仅应用演示预设；尚未连接雷达，测量结果保持空值。',source:'方向选区交互演示 · 雷达未连接 · 不产生实测距离',label:'DIRECTIONAL RANGING'}
+    direction: {title:'调整一个方向，观察空间选区',icon:'↗',description:'输入水平与俯仰角、角度半宽及距离范围，橙色选区立即响应。可以切换 +X / +Y 方向，再应用方向预设。',facts:['方向、角度与距离范围联动','拖动旋转 / 俯视 / 复位','放大后仍可继续调整参数'],note:'半球为方向参考，非传感器视场标定。这里仅应用演示预设；尚未连接雷达，测量结果保持空值。',source:'方向选区交互演示 · 雷达未连接 · 不产生实测距离',label:'DIRECTIONAL RANGING'},
+    review: {title:'在同一帧里，找到同一个人',icon:'▷',description:'工人从车头右侧走向左侧。拖动时间轴，在两幅图中找到穿过车头中心线的那一帧，再加上复核标记。',facts:['俯视与相机共用帧号','支持逐帧比较','从标记列表回到对应时刻'],note:'两种视角由同一预设位置生成。真实录像与雷达的时空对应需要采集和标定依据。',source:'合成轨迹与相机投影 · 8 秒示例片段',label:'SYNCHRONIZED REVIEW'}
   };
   const viewButtons=$$('.workspace-tabs button[data-view]'); let currentView='vehicle';
   function selectView(key,focus=false) {

@@ -53,24 +53,28 @@
     }));
     const controls=map.querySelector('.eco-view-switch');
     const buttons=[...controls.querySelectorAll('button')];
+    const liftControl=map.querySelector('#eco-lift');
+    const liftSetting=map.querySelector('.eco-lift-setting');
+    const presets={oblique:0,top:1,bucket:-1};
     const media=matchMedia('(prefers-reduced-motion: reduce)');
     const motion=()=>!media.matches&&!document.documentElement.classList.contains('reduce-motion');
     let visible=false,frame=null,angle=0,target=0,from=0,started=null,lastPaint=0;
 
     // Both illustrations use one orthographic camera and the same model-space bounds.
     function camera(width,height,blend){
-      const yaw=.58*(1-blend),pitch=.42*(1-blend)+Math.PI/2*blend;
+      const top=Math.max(0,blend),close=Math.max(0,-blend);
+      const yaw=.58*(1-top)-.25*close,pitch=.42*(1-top)+Math.PI/2*top-.07*close;
       const co=Math.cos(yaw),si=Math.sin(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
       function view([x,y,z]){
         const near=x*si-y*co;
         return {x:x*co+y*si,y:near*sp-z*cp,depth:-(near*cp+z*sp)};
       }
       const corners=[];
-      for(const x of [-2.22,3.7])for(const y of [-1.28,1.28])for(const z of [0,2.15])corners.push(view([x,y,z]));
+      for(const x of [-2.22+2.76*close,3.7])for(const y of [-1.28,1.28])for(const z of [0,2.15])corners.push(view([x,y,z]));
       const xs=corners.map(p=>p.x),ys=corners.map(p=>p.y);
       const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
       const scale=Math.min(width*.94/(maxX-minX),height*.89/(maxY-minY));
-      const cx=width/2-(minX+maxX)*scale/2,cy=height*(.44+.06*blend)-(minY+maxY)*scale/2;
+      const cx=width/2-(minX+maxX)*scale/2,cy=height*(.44+.06*top)-(minY+maxY)*scale/2;
       return world=>{const p=view(world);return {x:cx+p.x*scale,y:cy+p.y*scale,depth:p.depth};};
     }
     function ground(ctx,project,digital){
@@ -111,8 +115,9 @@
       ctx.clearRect(0,0,width,height);
       const project=camera(width,height,angle);
       ground(ctx,project,digital);
-      AtlasModels.render(ctx,project,[{kind:'loader'}],digital?'mapping':'solid');
-      if(section.dataset.selectedNode==='sensing')sensorLabel(ctx,project,width,digital);
+      const travel=Math.max(0,-angle)*liftControl.valueAsNumber/100;
+      AtlasModels.render(ctx,project,[{kind:'loader',lift:1.12*travel,bucketTilt:.2*travel}],digital?'mapping':'solid');
+      if(section.dataset.selectedNode==='sensing'&&angle>=0)sensorLabel(ctx,project,width,digital);
       canvas.parentElement.classList.add('is-drawn');
     }
     function schedule(){
@@ -138,16 +143,23 @@
     if(plots.some(plot=>!plot.ctx)||!window.AtlasModels||!window.AtlasPointColor)return ()=>{};
     controls.hidden=false;
     for(const button of buttons)button.addEventListener('click',()=>{
-      const top=button.dataset.ecoView==='top';
-      if(target===Number(top))return;
-      target=Number(top);from=angle;
+      const key=button.dataset.ecoView;
+      if(target===presets[key])return;
+      target=presets[key];from=angle;
+      liftSetting.hidden=key!=='bucket';
       for(const other of buttons)other.setAttribute('aria-pressed',String(other===button));
       for(const plot of plots)plot.canvas.setAttribute('aria-label',
-        (plot.digital?'铲运车数字轮廓与按高度着色的表面采样点，':'铲运车与车顶雷达结构示意，')+(top?'俯视。':'斜视。'));
+        (plot.digital?'铲运车数字轮廓与按高度着色的表面采样点，':'铲运车与车顶雷达结构示意，')+button.textContent.trim()+'。');
       if(visible&&motion())started=performance.now();
       else {started=null;angle=target;}
       schedule();
     });
+    liftControl.addEventListener('input',()=>{
+      map.querySelector('#eco-lift-value').value=liftControl.value+'%';
+      liftControl.setAttribute('aria-valuetext',liftControl.value+'% 示意行程');
+      schedule();
+    });
+    if(new URLSearchParams(location.search).get('detail')==='bucket')controls.querySelector('[data-eco-view="bucket"]').click();
     new IntersectionObserver(([entry])=>{
       visible=entry.isIntersecting;section.classList.toggle('eco-visible',visible);settle();
     }).observe(map);

@@ -21,63 +21,126 @@
     const p=ring(a,r),q=ring(b,rEnd);face(mesh,[...p].reverse(),color);face(mesh,q,color);
     for(let i=0;i<sides;i++){const j=(i+1)%sides;face(mesh,[p[i],p[j],q[j],q[i]],color);}
   }
+  // Extrude an X/Z section between two sides of the chassis.
+  function sidePlate(mesh,outline,left,right,color,edgeColor=color){
+    const low=outline.map(([x,z])=>[x,left,z]),high=outline.map(([x,z])=>[x,right,z]);
+    face(mesh,low,color);face(mesh,[...high].reverse(),color);
+    for(let i=0;i<low.length;i++){
+      const j=(i+1)%low.length;
+      face(mesh,[low[i],high[i],high[j],low[j]],edgeColor);
+    }
+  }
   function ellipsoid(mesh,c,r,color,rows=6,sides=12){
     const at=(i,j)=>[c[0]+r[0]*Math.cos(i/rows*Math.PI-Math.PI/2)*Math.cos(j/sides*2*Math.PI),c[1]+r[1]*Math.cos(i/rows*Math.PI-Math.PI/2)*Math.sin(j/sides*2*Math.PI),c[2]+r[2]*Math.sin(i/rows*Math.PI-Math.PI/2)];
     for(let i=0;i<rows;i++)for(let j=0;j<sides;j++)face(mesh,[at(i,j),at(i,j+1),at(i+1,j+1),at(i+1,j)],color);
   }
   function wheel(mesh,x,y){
-    tube(mesh,[x,y-.21,.59],[x,y+.21,.59],.57,'#263d46',20);
+    tube(mesh,[x,y-.21,.59],[x,y+.21,.59],.565,'#2c3b43',24);
     for(let i=0;i<20;i++){
-      const a=i/20*Math.PI*2,b=a+.19;
-      const p=(angle,side,r=.583)=>[x+Math.cos(angle)*r,y+side,.59+Math.sin(angle)*r];
-      face(mesh,[p(a,-.22),p(b,-.22),p(b+.1,.22),p(a+.1,.22)],i%2?'#465b61':'#354a53');
+      const a=i/20*Math.PI*2,b=a+.16;
+      const p=(angle,side,r)=>[x+Math.cos(angle)*r,y+side,.59+Math.sin(angle)*r];
+      for(const side of [-1,1]){
+        face(mesh,[p(a,side*.226,.563),p(b,side*.226,.563),p(b+.13,0,.585),p(a+.13,0,.585)],i%2?'#435158':'#3a484f');
+      }
     }
-    for(const side of [-1,1]){
-      tube(mesh,[x,y+side*.212,.59],[x,y+side*.235,.59],.38,'#172a33',20);
-      tube(mesh,[x,y+side*.237,.59],[x,y+side*.26,.59],.25,'#91a9ac',12);
-      tube(mesh,[x,y+side*.262,.59],[x,y+side*.29,.59],.105,'#40616b',12);
-      for(let i=0;i<6;i++){const a=i/6*Math.PI*2;tube(mesh,[x+Math.cos(a)*.17,y+side*.261,.59+Math.sin(a)*.17],[x+Math.cos(a)*.17,y+side*.273,.59+Math.sin(a)*.17],.022,'#cedcdf',6);}
-    }
+    const side=Math.sign(y);
+    tube(mesh,[x,y+side*.212,.59],[x,y+side*.23,.59],.438,'#394a50',24,.411);
+    tube(mesh,[x,y+side*.23,.59],[x,y+side*.25,.59],.318,'#acbdbb',20);
+    tube(mesh,[x,y+side*.25,.59],[x,y+side*.276,.59],.258,'#607d83',16);
+    tube(mesh,[x,y+side*.278,.59],[x,y+side*.3,.59],.107,'#b2b9a6',12);
+    for(let i=0;i<6;i++){const a=i/6*Math.PI*2;tube(mesh,[x+Math.cos(a)*.193,y+side*.276,.59+Math.sin(a)*.193],[x+Math.cos(a)*.193,y+side*.288,.59+Math.sin(a)*.193],.034,'#cbd1cb',6);}
   }
   function loader(){
     const m=[],body='#83a9ad',steel='#537b86',dark='#294651',gold='#d5b76d';
-    box(m,-2.05,-.8,.53,1.9,1.6,.55,body);box(m,.25,-.75,.52,1.38,1.5,.48,body);
-    box(m,-.18,-.35,.64,.52,.7,.31,dark);tube(m,[.05,0,.45],[.05,0,1.06],.18,'#b7c8c8');
-    box(m,-2.15,-.87,.52,.19,1.74,.25,dark);box(m,-1.96,-.68,1.08,1.03,1.36,.36,body);
-    for(let i=0;i<8;i++)box(m,-1.88+i*.108,-.53,1.445,.045,1.06,.015,dark);
-    for(let i=0;i<6;i++)box(m,-2.166,-.54+i*.18,.65,.02,.1,.22,'#769496');
+    sidePlate(m,[[-2.08,.64],[-1.89,.48],[-.3,.48],[-.13,.62],[-.18,1.04],[-1.94,1.09],[-2.08,.96]],-.8,.8,body);
+    sidePlate(m,[[.31,.57],[.5,.46],[1.47,.46],[1.65,.62],[1.57,.96],[.73,1.04],[.34,.85]],-.68,.68,body);
+    // The drawbar, kingpin and fork leave daylight between the front and rear frames.
+    box(m,-.23,-.32,.62,.7,.64,.13,steel);box(m,-.23,-.32,.86,.67,.64,.115,steel);
+    tube(m,[.065,0,.54],[.065,0,1.0],.143,'#657d81',14);tube(m,[.065,0,.988],[.065,0,1.04],.165,'#b9ad82',14);
+    for(const sign of [-1,1])tube(m,[-.28,sign*.62,.73],[.47,sign*.49,.72],.043,'#879d9e',8);
+    sidePlate(m,[[-2.16,.58],[-2.04,.49],[-1.88,.5],[-1.89,.83],[-2.15,.80]],-.84,.84,dark);
+    sidePlate(m,[[-1.98,1.04],[-.91,1.04],[-.93,1.38],[-1.07,1.48],[-1.87,1.48],[-1.98,1.34]],-.69,.69,body);
+    box(m,-1.86,-.51,1.481,.78,1.02,.013,'#486069');
+    for(let i=0;i<7;i++)box(m,-1.84+i*.109,-.52,1.496,.047,1.04,.019,'#a3bab9');
+    for(const side of [-1,1]){
+      const y=side<0?-.702:.693;
+      box(m,-1.85,y,1.13,.7,.012,.17,'#405862');
+      for(let i=0;i<5;i++)box(m,-1.79+i*.131,y-.008,1.145,.042,.03,.146,'#acc0bc');
+    }
     box(m,-.87,-.65,1.04,1.04,1.3,.09,steel);
     // Tapered glazed cabin with separate frame, roof, sill and entry step.
-    box(m,-.78,-.57,1.14,.88,1.14,.62,'#275568');
-    face(m,[[.105,-.48,1.21],[.105,.48,1.21],[.105,.43,1.7],[.105,-.43,1.7]],'#6db5c4');
+    sidePlate(m,[[-.79,1.13],[.11,1.13],[.15,1.28],[.027,1.72],[-.68,1.73],[-.77,1.58]],-.57,.57,'#334e59');
+    face(m,[[.151,-.48,1.285],[.151,.48,1.285],[.042,.46,1.68],[.042,-.46,1.68]],'#93c4ca');
+    face(m,[[-.791,.45,1.22],[-.791,-.45,1.22],[-.776,-.44,1.56],[-.776,.44,1.56]],'#75a5b0');
     for(const side of [-1,1]){
-      face(m,[[-.69,side*.576,1.23],[-.02,side*.576,1.23],[-.08,side*.576,1.69],[-.64,side*.576,1.69]],'#43869d');
+      const sy=side*.578;
+      face(m,[[-.705,sy,1.28],[-.38,sy,1.28],[-.38,sy,1.675],[-.65,sy,1.675]],'#6b99a5');
+      face(m,[[-.337,sy,1.28],[.059,sy,1.28],[-.03,sy,1.675],[-.337,sy,1.675]],'#8bb2ba');
+      face(m,[[-.335,side*.58,1.63],[-.025,side*.58,1.59],[-.03,side*.58,1.674],[-.335,side*.58,1.674]],'#aac6ca');
       tube(m,[-.74,side*.59,1.11],[-.7,side*.59,1.78],.035,body,6);
       tube(m,[.06,side*.59,1.11],[.02,side*.59,1.78],.035,body,6);
-      box(m,-.75,side<0?-.8:.65,.86,.83,.15,.08,dark);
-      tube(m,[-.55,side*.61,1.32],[-.36,side*.61,1.32],.018,'#cfdddf',6);
+      box(m,-.68,side<0?-.86:.64,.89,.59,.22,.075,steel);
+      box(m,-.59,side<0?-.90:.74,.72,.42,.16,.05,dark);
+      tube(m,[-.52,side*.63,1.22],[-.37,side*.63,1.22],.024,'#d0dcd5',6);
+      tube(m,[-.68,side*.67,1.0],[-.68,side*.67,1.36],.022,'#c3aa67',8);
+      tube(m,[-.68,side*.67,1.36],[-.68,side*.58,1.36],.022,'#c3aa67',8);
       tube(m,[.03,side*.56,1.53],[.19,side*.87,1.56],.018,steel,6);box(m,.12,side<0?-.96:.85,1.49,.12,.11,.2,dark);
     }
-    box(m,-.89,-.7,1.77,1.16,1.4,.1,'#b3c9c9');
-    // Low-mounted arms, silver piston rods and open bucket facing +X.
+    sidePlate(m,[[-.88,1.75],[.24,1.75],[.27,1.8],[.18,1.87],[-.81,1.87],[-.89,1.82]],-.69,.69,'#8caaab','#b7cbca');
+    // Both boom plates rotate around the chassis pins. The bucket has its own hinge.
     const armStart=m.length;
-    for(const y of [-.54,.54]){
-      tube(m,[.78,y,.98],[2.4,y,.49],.095,steel,6);
-      tube(m,[.7,y,.77],[1.62,y,.92],.065,gold,10);
-      tube(m,[1.5,y,.9],[2.24,y,.62],.031,'#dce5e3',10);
-      tube(m,[2.22,y-.08,.5],[2.22,y+.08,.5],.12,dark,10);
+    for(const y of [-.59,.59]){
+      sidePlate(m,[[.67,.91],[.77,.79],[1.54,.74],[2.18,.34],[2.33,.41],[2.30,.55],[1.63,.99],[.85,1.07]],y-.078,y+.078,'#708f94',steel);
+      for(const [px,pz] of [[.78,.94],[1.63,.87],[2.23,.46]]){
+        tube(m,[px,y-.111,pz],[px,y+.111,pz],.099,'#314852',12);
+        tube(m,[px,y-.121,pz],[px,y+.121,pz],.063,'#c1b590',10);
+      }
     }
+    tube(m,[1.61,-.56,.82],[1.61,.56,.82],.072,steel,8);
+    tube(m,[1.18,-.55,1.01],[1.18,.55,1.01],.085,steel,10);
+    for(const y of [-.135,.135])sidePlate(m,[[1.06,.98],[1.27,.98],[1.25,1.14],[1.12,1.17]],y-.032,y+.032,steel);
     m.slice(armStart).forEach(f=>f.part='arm');
+    for(const y of [-.72,.72]){
+      const housing=m.length;
+      tube(m,[.55,y,.68],[1.19,y,.793],.073,'#c29f57',12);
+      tube(m,[1.14,y,.784],[1.22,y,.798],.084,dark,10);
+      m.slice(housing).forEach(f=>f.part='cylinder');
+      const rod=m.length;
+      tube(m,[.99,y,.757],[1.63,y,.87],.041,'#dbe5e3',10);
+      m.slice(rod).forEach(f=>f.part='rod');
+    }
+    // Central tilt ram follows the boom at one eye and the bucket back at the other.
+    const tiltBarrel=m.length;
+    tube(m,[1.18,0,1.10],[1.89,0,.875],.081,'#bf9e60',12);
+    tube(m,[1.84,0,.891],[1.91,0,.869],.09,dark,10);
+    m.slice(tiltBarrel).forEach(f=>f.part='tiltBarrel');
+    const tiltRod=m.length;
+    tube(m,[1.40,0,1.030],[2.19,0,.78],.046,'#d5dfdd',10);
+    m.slice(tiltRod).forEach(f=>f.part='tiltRod');
     const bucketStart=m.length;
-    const profile=[[2.23,.22],[2.18,.88],[2.43,.84],[3.39,.13],[3.39,.06]];
-    for(const side of [-1,1])face(m,profile.map(([x,z])=>[x,side*1.11,z]),gold);
-    face(m,[[2.23,-1.11,.22],[3.39,-1.11,.06],[3.39,1.11,.06],[2.23,1.11,.22]],gold);
-    face(m,[[2.23,-1.08,.24],[2.23,1.08,.24],[2.43,1.08,.82],[2.43,-1.08,.82]],'#8d794c');
-    box(m,3.25,-1.15,.08,.19,2.3,.09,'#e2d3a8');
-    for(const y of [-.9,-.45,0,.45,.9])box(m,3.39,y-.065,.055,.23,.13,.09,'#abbab8');
+    const cheek=[[2.15,.29],[2.39,.13],[3.40,.061],[3.44,.147],[3.01,.34],[2.48,.82],[2.27,.95],[2.12,.86]];
+    for(const y of [-1.095,1.095])sidePlate(m,cheek,y-.04,y+.04,gold,'#cfb77c');
+    const shell=[[2.16,.88],[2.17,.61],[2.24,.40],[2.38,.27],[2.56,.19],[3.31,.115]];
+    const bands=['#ac8f55','#b5985b','#c8aa69','#d0b778','#cfb987'];
+    for(let i=0;i<shell.length-1;i++){
+      const [x,z]=shell[i],[nx,nz]=shell[i+1];
+      face(m,[[x,-1.07,z],[nx,-1.07,nz],[nx,1.07,nz],[x,1.07,z]],bands[i]);
+    }
+    tube(m,[2.16,-1.1,.875],[2.16,1.1,.875],.04,'#c6ad76',8);
+    for(const y of [-.115,.115])sidePlate(m,[[2.10,.66],[2.27,.61],[2.29,.82],[2.15,.86]],y-.028,y+.028,'#ae935f');
+    tube(m,[2.19,-.16,.78],[2.19,.16,.78],.055,'#45595e',10);
+    sidePlate(m,[[3.21,.066],[3.44,.061],[3.45,.099],[3.29,.157]],-1.14,1.14,'#a7afab','#d8c9a2');
+    for(const y of [-.92,-.46,0,.46,.92]){
+      sidePlate(m,[[3.29,.073],[3.61,.043],[3.62,.075],[3.45,.144],[3.29,.139]],y-.079,y+.079,'#88969a','#b9c1bc');
+    }
     m.slice(bucketStart).forEach(f=>f.part='bucket');
     for(const x of [-1.36,1.08])for(const y of [-.94,.94]){const start=m.length;wheel(m,x,y);m.slice(start).forEach(f=>{f.part='wheel';f.pivot=[x,y,.59];});}
-    for(const x of [-1.36,1.08])for(const y of [-.99,.99])box(m,x-.61,y-.17,1.18,1.22,.34,.075,steel);
+    for(const x of [-1.36,1.08])for(const side of [-1,1]){
+      const a=side<0?-1.19:.726,b=side<0?-.726:1.19;
+      sidePlate(m,[[x-.65,1.05],[x-.36,1.20],[x+.36,1.20],[x+.64,1.05],[x+.64,1.15],[x+.37,1.305],[x-.38,1.305],[x-.65,1.15]],a,b,steel,'#839da0');
+      box(m,x-.19,side<0?-.91:.62,.89,.38,.29,.32,dark);
+      for(const start of [-.25,.01])face(m,[[x+start,side*1.192,1.222],[x+start+.16,side*1.192,1.222],[x+start+.21,side*1.192,1.278],[x+start+.05,side*1.192,1.278]],'#cfb77b');
+    }
     for(const y of [-.57,.57]){
       box(m,1.63,y-.1,.77,.03,.2,.13,dark);face(m,[[1.666,y-.08,.79],[1.666,y+.08,.79],[1.666,y+.08,.88],[1.666,y-.08,.88]],'#d3fff1',true);
       box(m,-2.166,y-.08,.84,.02,.16,.1,'#dc846d');
@@ -112,6 +175,29 @@
   const meshes={loader:loader(),worker:worker()};
   const mappingFinishes=new WeakMap();
 
+  function turnXZ(p,x,z,c,s,dx=0,dz=0){
+    return [x+(p[0]-x)*c-(p[2]-z)*s+dx,p[1],z+(p[0]-x)*s+(p[2]-z)*c+dz];
+  }
+  function actuator(base,eye,movingBase,movingEye){
+    const angle=Math.atan2(movingEye[2]-movingBase[2],movingEye[0]-movingBase[0])-Math.atan2(eye[2]-base[2],eye[0]-base[0]);
+    const c=Math.cos(angle),s=Math.sin(angle);
+    return {
+      barrel:p=>turnXZ(p,base[0],base[2],c,s,movingBase[0]-base[0],movingBase[2]-base[2]),
+      rod:p=>turnXZ(p,eye[0],eye[2],c,s,movingEye[0]-eye[0],movingEye[2]-eye[2])
+    };
+  }
+  function loaderPose(lift,tilt){
+    const boomLength=Math.hypot(2.23-.78,.46-.94);
+    const angle=Math.asin(Math.max(-1,Math.min(1,(.46+lift-.94)/boomLength)))-Math.atan2(.46-.94,2.23-.78);
+    const c=Math.cos(angle),s=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+    const arm=p=>turnXZ(p,.78,.94,c,s);
+    const hinge=arm([2.23,0,.46]);
+    const bucket=p=>turnXZ(p,2.23,.46,ct,st,hinge[0]-2.23,hinge[2]-.46);
+    const base=[.55,0,.68],eye=[1.63,0,.87],tiltBase=[1.18,0,1.10],tiltEye=[2.19,0,.78];
+    const lower=actuator(base,eye,base,arm(eye)),upper=actuator(tiltBase,tiltEye,arm(tiltBase),bucket(tiltEye));
+    return {arm,bucket,cylinder:lower.barrel,rod:lower.rod,tiltBarrel:upper.barrel,tiltRod:upper.rod};
+  }
+
   // Sample the public display mesh, once. The same surface point keeps its height
   // colour when the observer changes view. No sensor records are used here.
   function mappingFinish(item){
@@ -138,19 +224,19 @@
   }
   function render(ctx,project,instances,appearance='solid'){
     const faces=[];
-    for(const {kind,position=[0,0,0],scale=1,heading=0,wheelAngle=0,lift=0,bucketTilt=0} of instances)for(const item of meshes[kind]){
-      const pts=item.pts.map(original=>{
-        let p=[...original];
-        if(item.part==='wheel'&&wheelAngle){const [x,y,z]=sub(p,item.pivot),c=Math.cos(wheelAngle),s=Math.sin(wheelAngle);p=add([x*c+z*s,y,-x*s+z*c],item.pivot);}
-        if(item.part==='bucket'){
-          const x=p[0]-2.23,z=p[2]-.45,c=Math.cos(bucketTilt),s=Math.sin(bucketTilt);
-          p=[2.23+x*c-z*s,p[1],.45+x*s+z*c+lift];
-        } else if(item.part==='arm')p[2]+=lift*Math.max(0,Math.min(1,(p[0]-.7)/1.6));
-        const c=Math.cos(heading),s=Math.sin(heading);p=[p[0]*c-p[1]*s,p[0]*s+p[1]*c,p[2]];
-        return project(add(mul(p,scale),position));
-      });
-      const finish=appearance==='mapping'?mappingFinish(item):item;
-      faces.push({pts,finish,depth:pts.reduce((s,p)=>s+p.depth,0)/pts.length});
+    for(const {kind,position=[0,0,0],scale=1,heading=0,wheelAngle=0,lift=0,bucketTilt=0} of instances){
+      const c=Math.cos(heading),s=Math.sin(heading),cw=Math.cos(wheelAngle),sw=-Math.sin(wheelAngle);
+      const pose=(lift||bucketTilt)?loaderPose(lift,bucketTilt):null;
+      for(const item of meshes[kind]){
+        const move=pose?.[item.part];
+        const pts=item.pts.map(original=>{
+          let p=move?move(original):original;
+          if(item.part==='wheel'&&wheelAngle)p=turnXZ(p,item.pivot[0],item.pivot[2],cw,sw);
+          return project([(p[0]*c-p[1]*s)*scale+position[0],(p[0]*s+p[1]*c)*scale+position[1],p[2]*scale+position[2]]);
+        });
+        const finish=appearance==='mapping'?mappingFinish(item):item;
+        faces.push({pts,finish,depth:pts.reduce((sum,p)=>sum+p.depth,0)/pts.length});
+      }
     }
     faces.sort((a,b)=>b.depth-a.depth);
     const pointSize=appearance==='mapping'?Math.min(2.1,Math.max(1.2,ctx.canvas.clientWidth/220)):0;
@@ -166,5 +252,5 @@
       }
     }
   }
-  window.AtlasModels=Object.freeze({render});
+  window.AtlasModels=Object.freeze({render,loaderPose});
 })();
