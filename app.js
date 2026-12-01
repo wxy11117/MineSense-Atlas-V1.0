@@ -127,9 +127,9 @@
     });
   });
 
-  const canvas = $('#spatial-scene'), ctx = canvas.getContext('2d', {alpha:false});
+  const canvas = $('#spatial-scene'), ctx = canvas.getContext('2d');
   if (!ctx) { $('#scene-status').textContent='当前浏览器不支持三维示意预览，可继续查看下方软件界面。'; return; }
-  let width=1, height=1, yaw=.88, pitch=.42, drag=null, frame=null, lastFrame=0, visible=true, scanStart=null;
+  let width=0, height=0, yaw=.88, pitch=.42, drag=null, frame=null, lastFrame=0, visible=false, scanStart=null;
   const layers={lidar:true,radar:true,vision:true};
   const points=[];
   let seed=518;
@@ -141,7 +141,7 @@
     if(side<.57){y=(random()<.5?-1:1)*(4.6+jitter);z=random()*3.2;}
     else if(side<.88){const a=random()*Math.PI;y=Math.cos(a)*4.6;z=3.2+Math.sin(a)*2.6+jitter;}
     else {y=(random()-.5)*9.2;z=jitter*.3;}
-    points.push({x,y,z,alpha:.16+random()*.5,size:.5+random()*.75});
+    points.push({x,y,z,color:AtlasPointColor(z/5.8),alpha:.40+random()*.47,size:.76+random()*.64});
   }
   function project(x,y,z=0){
     const forward=x*Math.cos(yaw)+y*Math.sin(yaw), left=-x*Math.sin(yaw)+y*Math.cos(yaw);
@@ -157,46 +157,48 @@
   function sceneModels(){
     const instances=[{kind:'loader'}];
     if(layers.vision)instances.push({kind:'worker',position:[7,-2.4,0]});
+    const footprint=Array.from({length:42},(_,i)=>{const a=i/42*Math.PI*2;return [Math.cos(a)*3.15,Math.sin(a)*1.28,.01];});
+    path3(footprint,null,0,'#34465b17');
     AtlasModels.render(ctx,p=>project(...p),instances);
-    path3([[3.7,0,.05],[4.7,0,.05],[4.35,.17,.05]],'#81dbcd88',1);
-    path3([[4.7,0,.05],[4.35,-.17,.05]],'#81dbcd88',1);
-    const label=project(5,0,.05);ctx.fillStyle='#80c8bb';ctx.font='9px Consolas,monospace';ctx.fillText('+X',label.x,label.y);
+    path3([[3.7,0,.05],[4.7,0,.05],[4.35,.17,.05]],'#447b8cba',1);
+    path3([[4.7,0,.05],[4.35,-.17,.05]],'#447b8cba',1);
+    const label=project(5,0,.05);ctx.fillStyle='#2f5c70';ctx.font='10px Consolas,monospace';ctx.fillText('+X',label.x,label.y);
     if(layers.vision){
       const head=project(7,-2.4,2.06),feet=project(7,-2.4,0),half=Math.max(11,(feet.y-head.y)*.22);
-      ctx.strokeStyle='#cbdc8b55';ctx.lineWidth=.7;ctx.strokeRect(head.x-half,head.y-4,half*2,feet.y-head.y+9);
-      ctx.fillStyle='#dae7b8';ctx.font='9px Consolas,monospace';ctx.fillText('PERSON / DEMO',head.x-half,head.y-13);
+      ctx.strokeStyle='#437e70ba';ctx.lineWidth=1;ctx.strokeRect(head.x-half,head.y-4,half*2,feet.y-head.y+9);
+      ctx.fillStyle='#285f54';ctx.font='10px Consolas,monospace';ctx.fillText('PERSON / DEMO',head.x-half,head.y-13);
     }
   }
   function draw(now=0){
-    ctx.fillStyle='#050b10';ctx.fillRect(0,0,width,height);
-    const bg=ctx.createRadialGradient(width*.55,height*.4,5,width*.55,height*.5,width*.58);bg.addColorStop(0,'#0c2732');bg.addColorStop(1,'#050b10');ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
-    for(let x=-6;x<=28;x+=2)path3([[x,-5,0],[x,5,0]],'#4e8f8b16',.6);
-    for(let y=-6;y<=6;y+=2)path3([[-6,y,0],[28,y,0]],'#4e8f8b16',.6);
+    if(!width||!height||canvas.closest('[hidden]'))return;
+    ctx.clearRect(0,0,width,height);
+    for(let x=-6;x<=28;x+=2)path3([[x,-5,0],[x,5,0]],'#7890a52c',.7);
+    for(let y=-6;y<=6;y+=2)path3([[-6,y,0],[28,y,0]],'#7890a52c',.7);
     for(const x of [-4,2,8,14,20,26]){
       const arch=[[x,-4.6,0],[x,-4.6,3.2],...Array.from({length:25},(_,i)=>[x,-Math.cos(i/24*Math.PI)*4.6,3.2+Math.sin(i/24*Math.PI)*2.6]),[x,4.6,0]];
-      path3(arch,'#5fa39c24',.7);
+      path3(arch,'#69879e47',.85);
     }
-    for(const y of [-4.6,4.6])path3([[-6,y,0],[28,y,0]],'#6ab0a544',.8);
+    for(const y of [-4.6,4.6])path3([[-6,y,0],[28,y,0]],'#65819866',.9);
     if(layers.lidar){
       const sweep=scanStart!==null?Math.min(1,(now-scanStart)/3500)*32-4:!reduced?(now%14000)/14000*32-4:null;
       for(const p of points){
         const q=project(p.x,p.y,p.z);if(q.x<0||q.x>width||q.y<0||q.y>height)continue;
-        const fade=Math.max(.13,1-p.x/42);const boost=sweep!==null&&Math.abs(p.x-sweep)<1.1?(scanStart!==null?.6:.2):0;
-        ctx.globalAlpha=Math.min(1,p.alpha*fade+boost);ctx.fillStyle=p.z>3.5?'#aac5a4':p.z<.2?'#66b1a9':'#6cd6c2';
+        const fade=Math.max(.32,1-p.x/48);const boost=sweep!==null&&Math.abs(p.x-sweep)<1.1?(scanStart!==null?.38:.17):0;
+        ctx.globalAlpha=Math.min(1,p.alpha*fade+boost);ctx.fillStyle=p.color;
         const s=p.size*q.scale*(boost?1.6:1);ctx.fillRect(q.x,q.y,s,s);
       }
       ctx.globalAlpha=1;
-      if(sweep!==null){path3([[sweep,-4.6,0],[sweep,-4.6,3.2],[sweep,0,5.8],[sweep,4.6,3.2],[sweep,4.6,0]],scanStart!==null?'#d3eb8a70':'#76dccb42',1);}
+      if(sweep!==null){path3([[sweep,-4.6,0],[sweep,-4.6,3.2],[sweep,0,5.8],[sweep,4.6,3.2],[sweep,4.6,0]],scanStart!==null?'#426fae9c':'#598ab155',1);}
     }
     if(layers.radar){
       for(const r of [2.8,5,7.2]){
         const arc=Array.from({length:91},(_,i)=>{const a=i/90*Math.PI*2;return[Math.cos(a)*r,Math.sin(a)*r,.04];});
-        path3(arc,'#d1b97c39',.7);
+        path3(arc,'#af744c72',.85);
       }
-      const a=reduced?.9:now*.00018;path3([[0,0,.04],[Math.cos(a)*7.2,Math.sin(a)*7.2,.04]],'#c1ba7966',1);
+      const a=reduced?.9:now*.00018;path3([[0,0,.04],[Math.cos(a)*7.2,Math.sin(a)*7.2,.04]],'#a3684299',1);
     }
     // The model and floor share one +X-forward coordinate system.
-    if(layers.vision)path3([[1,0,1.7],[7,-2.4,.1]],'#d3eb8a33',.5);
+    if(layers.vision)path3([[1,0,1.7],[7,-2.4,.1]],'#4f807b66',.7);
     sceneModels();
     if(scanStart!==null&&now-scanStart>3500){scanStart=null;$('[data-scan-trigger]').innerHTML='体验感知扫描 <span>⌁</span>';$('#scene-status').textContent='示意扫描完成。';}
     canvas.dataset.layers=Object.entries(layers).filter(([,v])=>v).map(([k])=>k).join(',');
@@ -208,8 +210,22 @@
     if(!reduced||scanStart!==null)frame=requestAnimationFrame(loop);
   }
   function schedule(){if(frame===null&&visible&&!document.hidden)frame=requestAnimationFrame(loop);}
-  function resize(){const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw(performance.now());schedule();}
+  function resize(){
+    const rect=canvas.getBoundingClientRect();
+    width=rect.width;height=rect.height;
+    if(!width||!height)return;
+    const dpr=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);draw(performance.now());schedule();
+  }
   new ResizeObserver(resize).observe(canvas);
+  document.addEventListener('atlas:studio-change',()=>{
+    if(!canvas.closest('[hidden]')){resize();return;}
+    visible=false;scanStart=null;drag=null;
+    if(frame!==null)cancelAnimationFrame(frame);
+    frame=null;
+    $('[data-scan-trigger]').innerHTML='体验感知扫描 <span>⌁</span>';
+  });
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)schedule();else if(frame!==null){cancelAnimationFrame(frame);frame=null;}},{threshold:0}).observe(canvas);
   document.addEventListener('visibilitychange',()=>{if(document.hidden){drag=null;if(frame!==null)cancelAnimationFrame(frame);frame=null;}else schedule();});
   $$('.scene-controls [data-layer]').forEach(button=>button.addEventListener('click',()=>{
