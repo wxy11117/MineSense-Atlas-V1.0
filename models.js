@@ -110,7 +110,33 @@
     return m;
   }
   const meshes={loader:loader(),worker:worker()};
-  function render(ctx,project,instances){
+  const mappingFinishes=new WeakMap();
+
+  // Sample the public display mesh, once. The same surface point keeps its height
+  // colour when the observer changes view. No sensor records are used here.
+  function mappingFinish(item){
+    if(mappingFinishes.has(item))return mappingFinishes.get(item);
+    const [r,g,b]=item.color.match(/\d+/g).map(Number);
+    const luminance=(.21*r+.72*g+.07*b)/255;
+    const tint=[156+90*luminance,181+66*luminance,203+48*luminance].map(Math.round);
+    const finish={color:'rgb('+tint.join(',')+')',edge:'rgba(54,94,130,.47)',samples:[]};
+    const a=item.pts[0];
+    for(let i=1;i<item.pts.length-1;i++){
+      const b=item.pts[i],c=item.pts[i+1];
+      const area=Math.hypot(...cross(sub(b,a),sub(c,a)))/2;
+      const count=Math.floor(area*32);
+      const phase=Math.abs(a[0]*.37+b[1]*.29+c[2]*.61);
+      for(let j=0;j<count;j++){
+        const u=Math.sqrt((j+.5)/count),v=(j*.61803399+phase)%1;
+        const wa=1-u,wb=u*(1-v),wc=u*v;
+        const z=a[2]*wa+b[2]*wb+c[2]*wc;
+        finish.samples.push({i,wa,wb,wc,color:AtlasPointColor(z/2.1)});
+      }
+    }
+    mappingFinishes.set(item,finish);
+    return finish;
+  }
+  function render(ctx,project,instances,appearance='solid'){
     const faces=[];
     for(const {kind,position=[0,0,0],scale=1,heading=0,wheelAngle=0,lift=0,bucketTilt=0} of instances)for(const item of meshes[kind]){
       const pts=item.pts.map(original=>{
@@ -123,10 +149,22 @@
         const c=Math.cos(heading),s=Math.sin(heading);p=[p[0]*c-p[1]*s,p[0]*s+p[1]*c,p[2]];
         return project(add(mul(p,scale),position));
       });
-      faces.push({pts,color:item.color,edge:item.edge,depth:pts.reduce((s,p)=>s+p.depth,0)/pts.length});
+      const finish=appearance==='mapping'?mappingFinish(item):item;
+      faces.push({pts,finish,depth:pts.reduce((s,p)=>s+p.depth,0)/pts.length});
     }
     faces.sort((a,b)=>b.depth-a.depth);
-    for(const f of faces){ctx.beginPath();f.pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=f.color;ctx.fill();ctx.strokeStyle=f.edge;ctx.lineWidth=.45;ctx.stroke();}
+    const pointSize=appearance==='mapping'?Math.min(2.1,Math.max(1.2,ctx.canvas.clientWidth/220)):0;
+    for(const f of faces){
+      ctx.beginPath();f.pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
+      ctx.fillStyle=f.finish.color;ctx.fill();ctx.strokeStyle=f.finish.edge;ctx.lineWidth=.45;ctx.stroke();
+      if(!f.finish.samples)continue;
+      const a=f.pts[0];
+      for(const s of f.finish.samples){
+        const b=f.pts[s.i],c=f.pts[s.i+1];
+        const x=a.x*s.wa+b.x*s.wb+c.x*s.wc,y=a.y*s.wa+b.y*s.wb+c.y*s.wc;
+        ctx.fillStyle=s.color;ctx.fillRect(x-pointSize/2,y-pointSize/2,pointSize,pointSize);
+      }
+    }
   }
   window.AtlasModels=Object.freeze({render});
 })();

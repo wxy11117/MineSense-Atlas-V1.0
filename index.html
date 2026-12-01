@@ -9,8 +9,8 @@
   <title>MineSense Atlas矿运感知智能铲运车综合实验平台V1.0</title>
   <link rel="canonical" href="https://wxy11117.github.io/MineSense-Atlas-V1.0/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="script" href="models.js">
-  <link rel="stylesheet" href="studio.css?v=1">
+  <link rel="preload" as="script" href="models.js?v=2">
+  <link rel="stylesheet" href="studio.css?v=2">
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><i></i></div>
@@ -204,43 +204,38 @@
           <button type="button" id="eco-tab-validation" data-eco-node="validation" role="tab" aria-selected="false" aria-controls="eco-panel" tabindex="-1"><span class="eco-node-top"><span class="eco-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 14l3 3 5-5"/></svg></span><span class="eco-node-index">06 / VERIFY</span></span><strong>数据与验证</strong><small data-stage="ready">已有回放复核</small></button>
         </div>
         <div class="eco-panel" id="eco-panel" role="tabpanel" aria-labelledby="eco-tab-vehicle">
-          <div class="eco-map">
-            <div class="eco-map-caption"><span>PHYSICAL ↔ DIGITAL</span><span>技术关系示意</span></div>
-            <svg viewBox="0 0 760 380" role="img" aria-label="铲运车物理作业空间与数字孪生空间的技术关系示意。观测与状态经坐标及时间对应映射到数字空间，实验记录用于离线复核。流动连线表示技术关系，不表示实时通信状态。">
-              <defs><pattern id="eco-map-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" class="eco-grid-lines"/></pattern></defs>
-              <rect x="18" y="20" width="724" height="340" fill="url(#eco-map-grid)"/><rect class="eco-domain-surface" x="31" y="19" width="316" height="337" rx="20"/><rect class="eco-domain-surface digital" x="413" y="19" width="316" height="337" rx="20"/>
-              <path class="eco-link" d="M256 145C330 86 430 86 504 145"/><path class="eco-signal" d="M256 145C330 86 430 86 504 145"/>
-              <path class="eco-link" d="M504 267C430 318 330 318 256 267"/><path class="eco-signal return" d="M504 267C430 318 330 318 256 267"/>
-              <text class="eco-link-label" x="380" y="82">观测 · 状态映射</text><text class="eco-world-label" x="380" y="101">坐标 / 时间 / 来源</text>
-              <text class="eco-link-label" x="380" y="325">记录 · 离线复核</text><text class="eco-world-label" x="380" y="344">标定 / 条件 / 版本</text>
-              <g class="eco-domain" data-eco-domain="physical">
-                <ellipse class="eco-ring" cx="196" cy="235" rx="152" ry="69"/><ellipse class="eco-ring" cx="196" cy="235" rx="122" ry="53"/><path d="M43 235H349M196 167V303" stroke="#6ec4b328" stroke-dasharray="3 6"/>
-                <path d="M67 241L194 174L327 233L195 302Z" fill="#16353155" stroke="#70c4af22"/>
-                <g stroke="#6a9e9c" stroke-width="1.1" stroke-linejoin="round">
-                  <path d="M91 208L196 171L267 201L166 243Z" fill="#477d7e"/><path d="M91 208V239L166 273V243Z" fill="#294e59"/><path d="M166 243L267 201V230L166 273Z" fill="#396976"/>
-                  <path d="M130 189L170 175L196 186L156 201Z" fill="#94b5aa"/><path d="M130 189V149L156 161V201Z" fill="#487c82"/><path d="M156 161L196 146V186L156 201Z" fill="#528b92"/><path d="M130 149L170 135L196 146L156 161Z" fill="#b1cab8"/>
-                  <path d="M137 153V181L151 187V160Z" fill="#a3c9ca" stroke="#93cbd1"/><path d="M164 163L187 154V178L164 187Z" fill="#83bbc2" stroke="#a4ced1"/>
-                  <path d="M228 215L281 227L294 220L243 200Z" fill="#8b9368"/><path d="M255 218L287 222L296 211L264 207Z" fill="#a9b87e"/><path d="M274 227L301 215L329 230L305 250Z" fill="#d2bb7e"/><path d="M274 227L281 249L305 261V250Z" fill="#7b794e"/><path d="M305 250L329 230L331 245L305 261Z" fill="#acaa73"/>
-                  <ellipse cx="119" cy="239" rx="17" ry="24" transform="rotate(-20 119 239)" fill="#12242c"/><ellipse cx="119" cy="239" rx="8" ry="13" transform="rotate(-20 119 239)" fill="#8baba9"/>
-                  <ellipse cx="188" cy="249" rx="19" ry="26" transform="rotate(16 188 249)" fill="#142b34"/><ellipse cx="188" cy="249" rx="9" ry="14" transform="rotate(16 188 249)" fill="#8baba9"/>
-                  <ellipse cx="248" cy="224" rx="17" ry="23" transform="rotate(16 248 224)" fill="#142b34"/><ellipse cx="248" cy="224" rx="8" ry="12" transform="rotate(16 248 224)" fill="#8baba9"/>
-                </g>
-                <path d="M167 138V128" stroke="#7ce4c4" stroke-width="5"/><ellipse cx="167" cy="126" rx="9" ry="4" fill="#99e5cd"/><ellipse cx="167" cy="125" rx="28" ry="11" fill="none" stroke="#72ddbd55"/><ellipse cx="167" cy="125" rx="43" ry="17" fill="none" stroke="#72ddbd29"/>
-                <text class="eco-diagram-title" x="196" y="47">物理作业空间</text><text class="eco-diagram-sub" x="196" y="67">LHD / SENSORS / RASPBERRY PI</text><text class="eco-world-label" x="196" y="333">车体参考 · 传感器观测 · 树莓派接入</text>
-              </g>
-              <g class="eco-domain" data-eco-domain="digital">
-                <ellipse class="eco-ring digital" cx="566" cy="235" rx="147" ry="69"/><ellipse class="eco-ring digital" cx="566" cy="235" rx="117" ry="53"/>
-                <path d="M430 236L564 171L703 234L567 304Z" fill="#1b365838" stroke="#749bd95a"/>
-                <g fill="none" stroke="#74abd558" stroke-width="1"><path d="M448 243V169L493 135L543 158V198M486 263V181L533 147L581 170V217M529 282V201L574 165L625 188V236M570 297V219L616 185L666 207V254"/><path d="M448 169L570 219M493 135L616 185M543 158L666 207M448 243L570 297M543 198L666 254"/></g>
-                <g fill="#18384d" stroke="#8ccae4" stroke-width="1.2" stroke-linejoin="round"><path d="M492 215L567 188L621 211L550 242Z"/><path d="M492 215V239L550 264V242Z"/><path d="M550 242L621 211V234L550 264Z"/><path d="M521 204V170L543 180V213Z"/><path d="M543 180L571 170V202L543 213Z"/><path d="M521 170L550 159L571 170L543 180Z"/><path d="M597 228L645 231L663 218L629 212L613 220M639 230L644 245L666 235L663 218"/><ellipse cx="511" cy="237" rx="12" ry="18"/><ellipse cx="564" cy="247" rx="13" ry="19"/><ellipse cx="610" cy="227" rx="12" ry="17"/></g>
-                <g fill="#86cbdc"><circle cx="448" cy="169" r="2"/><circle cx="493" cy="135" r="2"/><circle cx="543" cy="158" r="2"/><circle cx="533" cy="147" r="2"/><circle cx="574" cy="165" r="2"/><circle cx="616" cy="185" r="2"/><circle cx="666" cy="207" r="2"/></g>
-                <path d="M678 185V208M668 196H688" stroke="#b3d88c"/><circle cx="678" cy="178" r="5" fill="none" stroke="#b3d88c"/><path d="M678 208L671 224M678 208L685 224" stroke="#b3d88c"/>
-                <text class="eco-diagram-title" x="566" y="47">数字映射空间</text><text class="eco-diagram-sub" x="566" y="67">SCENE / PERCEPTION / EVIDENCE</text><text class="eco-world-label" x="566" y="333">当前预设演示 · 实测驱动待接入</text>
-              </g>
-              <g class="eco-atlas-hub" transform="translate(380 204)"><circle class="eco-hub-halo" r="36" fill="none" stroke="#87c8b620"/><circle r="27" fill="#10232c" stroke="#87c8b651"/><path d="M-12 -7H12L6 -13M12 7H-12L-6 13" fill="none" stroke="#9bdccb" stroke-width="1.5"/><text class="eco-world-label" y="49">ATLAS</text></g>
-            </svg>
-            <div class="eco-focus-chip"><b id="eco-number">01</b><span id="eco-focus">从物理车体出发：+X 前、+Y 左、+Z 上。</span></div>
-            <p class="eco-map-note">连线说明技术协作关系；图中场景与动效不表示实时数据传输。</p>
+          <div class="eco-map" id="ecosystem-map" role="group" aria-label="物理作业空间与数字映射空间对照">
+            <div class="eco-map-toolbar">
+              <h3>同视角模型对照</h3>
+              <div class="eco-view-switch" role="group" aria-label="同时切换两个模型的视角" hidden>
+                <button type="button" data-eco-view="oblique" aria-controls="eco-physical-stage eco-digital-stage" aria-pressed="true">斜视</button>
+                <button type="button" data-eco-view="top" aria-controls="eco-physical-stage eco-digital-stage" aria-pressed="false">俯视</button>
+              </div>
+            </div>
+            <div class="eco-studies">
+              <figure class="eco-study" data-eco-domain="physical">
+                <figcaption><h4>物理作业空间</h4><p>铲运车与车载传感器</p></figcaption>
+                <div class="eco-model-stage" id="eco-physical-stage">
+                  <img src="assets/lhd-structure.webp" width="800" height="440" loading="lazy" decoding="async" alt="铲运车结构示意，可见驾驶室上方的雷达、铰接车体和前置铲斗。">
+                  <canvas data-eco-model="physical" role="img" aria-label="铲运车与车顶雷达结构示意，斜视。"></canvas>
+                </div>
+                <div class="eco-study-key"><span class="eco-axis-mark" aria-hidden="true"></span>车体坐标 <span>+X 前 · +Y 左 · +Z 上</span></div>
+              </figure>
+              <figure class="eco-study" data-eco-domain="digital">
+                <figcaption><h4>数字映射空间</h4><p>同一车体的几何轮廓与采样点</p></figcaption>
+                <div class="eco-model-stage" id="eco-digital-stage">
+                  <img src="assets/lhd-mapping.webp" width="800" height="440" loading="lazy" decoding="async" alt="同一铲运车的几何模型，轮廓清晰，表面示意点按高度着色。">
+                  <canvas data-eco-model="digital" role="img" aria-label="铲运车数字轮廓与按高度着色的表面采样点，斜视。"></canvas>
+                </div>
+                <div class="eco-study-key">模型点高度 <span class="eco-ramp" aria-label="从低到高">低 <i aria-hidden="true"></i> 高</span></div>
+              </figure>
+            </div>
+            <dl class="eco-transfer" aria-label="两个空间之间的数据关系">
+              <div class="eco-forward"><dt><i aria-hidden="true"></i>观测映射</dt><dd>按坐标、时间与来源对齐</dd></div>
+              <div class="eco-review"><dt><i aria-hidden="true"></i>离线复核</dt><dd>回查标定、条件与版本</dd></div>
+            </dl>
+            <p class="eco-insight"><strong id="eco-focus-label">车端与执行</strong><span id="eco-focus">对照铲斗、铰接点和车顶雷达在两侧模型中的位置。</span></p>
+            <p class="eco-map-note">两侧均为模型示意。实测车辆状态映射待接入。</p>
           </div>
           <aside class="eco-detail" aria-live="polite" aria-atomic="true">
             <p class="eyebrow" id="eco-kicker">VEHICLE / PHYSICAL FOUNDATION</p><h3 id="eco-title">车端与执行系统</h3><p id="eco-description">以铲运车为物理载体，用车体坐标表达车身、铲斗与传感器的安装关系。树莓派已接入，下一步完善车体反馈与数字模型的对应关系。</p><span class="eco-status" id="eco-status" data-stage="demo">已有车体预设 · 状态映射待验证</span>
@@ -325,7 +320,7 @@
   <footer class="flagship-footer"><div class="footer-main"><div><div class="footer-brand"><img src="assets/brand-logo.png" alt="QIONS DRIVE" width="210" height="75" loading="lazy"><span>MineSense Atlas<small>矿运感知智能铲运车综合实验平台</small></span></div><p class="footer-statement">感知空间 · 理解环境 · 支撑实验<br>面向地下矿运研究的多传感器实验工作空间。</p></div><div class="footer-links"><div><strong>EXPLORE THE PLATFORM</strong><a href="#platform">平台概览</a><a href="#scenarios">研究应用场景</a><a href="#workspace">交互功能体验</a><a href="#twin-viewer">LHD 地下作业演示</a></div><div><strong>UNDERSTAND THE RESEARCH</strong><a href="#architecture">系统技术架构</a><a href="#capabilities">六类能力与流程</a><a href="#ecosystem">铲运车与数字孪生生态</a><a href="#research">研究路径与进展</a><a href="#resources">资料与常见问题</a><a href="#download">软件下载安装</a></div></div></div><div class="footer-bottom"><p>© 2026 MineSense Atlas · 官网展示站<span>探索多源感知、空间交互与实验复核。</span></p><div><button type="button" id="motion-toggle" aria-pressed="false">动效：开启</button><a href="#">返回顶部 ↑</a></div></div></footer>
   <dialog id="workbench-dialog" aria-labelledby="workbench-dialog-title"><div class="dialog-bar"><h2 id="workbench-dialog-title">MineSense Atlas · 交互工作空间</h2><button type="button" class="close-dialog" aria-label="关闭放大工作空间">✕</button></div><div id="workbench-dialog-content"></div></dialog>
   <dialog id="local-dialog" aria-labelledby="local-dialog-title"><button type="button" class="close-dialog" aria-label="关闭工作台入口">✕</button><p class="eyebrow">LOCAL WORKSPACE</p><h2 id="local-dialog-title">在采集电脑上，<br>继续你的实验。</h2><p>展示网站与实验工作台分别运行。</p><ol class="local-launch-guide"><li>安装 MineSense Atlas，打开安装后的桌面或开始菜单快捷方式。</li><li>浏览器自动进入本机登录页；首次使用自行创建账号密码。</li><li>进入工作台后选择实验数据目录，并配置所需设备。</li></ol><a class="button local-guide-download" href="#download">查看安装包与下载说明 <span aria-hidden="true">↓</span></a><form id="local-workspace-form"><label for="local-workspace-url">已启动软件？粘贴启动器提供的本机地址</label><div><input id="local-workspace-url" type="url" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:端口/" required><button type="submit">打开工作台 ↗</button></div><p id="local-url-message" role="status"></p></form><div class="local-address">本机服务地址形如 http://127.0.0.1:端口/，实际以启动器打开的地址为准。</div><small>展示网站不会远程启动软件或设备。已安装用户可直接通过快捷方式再次打开工作台。</small></dialog>
-  <script src="models.js"></script>
+  <script src="models.js?v=2"></script>
   <script src="point-colors.js"></script>
   <script src="workbench.js?v=10"></script>
   <script src="app.js?v=11"></script>
@@ -336,7 +331,7 @@
   <script src="twin-state.js"></script>
   <script src="twin.js?v=2"></script>
   <script src="flagship.js?v=7"></script>
-  <script src="ecosystem.js?v=9"></script>
+  <script src="ecosystem.js?v=10"></script>
   <script src="downloads.js?v=1"></script>
 </body>
 </html>
